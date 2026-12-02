@@ -3,7 +3,7 @@ import {balances, usd, total, nextReview, awardTerms, expenseEntry, reportRecord
 
 const h = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = (date, year=false) => new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...(year?{year:'numeric'}:{})});
-const button = (action,label,id='') => `<button type="button" class="aw-action" data-aw="${action}" data-record="${h(id)}">${h(label)}</button>`;
+const button = (action,label,id='') => `<button type="button" class="aw-action" data-aw="${action}" data-record="${h(id)}">${h(label)}${action==='ask'?' <i class=direction-arrow aria-hidden=true></i>':''}</button>`;
 const empty = text => `<p class="aw-muted">${h(text)}</p>`;
 const day = value => Date.parse(value+'T00:00:00Z')/86400000;
 
@@ -43,7 +43,7 @@ export function awardView(book, {asOf,org,back='',source='',ask=false}) {
   const pace=daysLeft>0 && b.remaining>0 ? usd(Math.round(b.remaining*7/daysLeft))+' per week would use the remaining balance by '+fmt(terms.end)+'.' : daysLeft<=0?'The award period has ended.':'The approved award is fully spent.';
   const pct=(100*b.spent/terms.amount).toLocaleString('en-US',{maximumFractionDigits:1});
   return `<div class="aw-center">${heading}${title}
-  <div class="aw-brief"><b aria-hidden="true">✦</b><div><strong>${h(attention)}</strong> ${report?`<span>${h(report.title)} ${report.due<asOf?'was due':'is due'} ${fmt(report.due)}.</span>`:''}</div>${ask?button('ask','Ask Beedy ↗'):''}</div>
+  <div class="aw-brief"><b aria-hidden="true">✦</b><div><strong>${h(attention)}</strong> ${report?`<span>${h(report.title)} ${report.due<asOf?'was due':'is due'} ${fmt(report.due)}.</span>`:''}</div>${ask?button('ask','Ask Beedy'):''}</div>
   <div class="aw-stats">${[['Awarded',usd(terms.amount)],['Recorded spend',usd(b.spent)],['Remaining',usd(b.remaining)]].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>
   <div class="aw-grid"><section class="aw-card"><div class="aw-cardhead"><h3>Balance over time</h3><small>Through ${fmt(asOf)}</small></div><p class="aw-number">${pct}% <small>spent</small></p>${balanceChart(book,asOf)}<p class="aw-pace">${h(pace)}</p></section>
   <section class="aw-card"><div class="aw-cardhead"><h3>Budget and actuals</h3><small>USD</small></div>${budgetRows(b.categories)}</section>

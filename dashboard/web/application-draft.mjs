@@ -1,7 +1,9 @@
+import {reviewNarrative} from './narrative-review.mjs';
 const appEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function applicationText(a,{includeReview=true}={}){
- const blocks=[a.title+'\n'+a.organisation,...a.sections.map(s=>s.question+'\n'+s.answer)];
- if(includeReview){blocks.push('Review notes\n'+(a.form_status==='working_outline'?'Provisional outline: confirm the full funder application before submitting.':'Draft answers to sourced application questions. Review before submitting.')+'\n'+a.fit.summary);for(const s of a.sections){if(s.missing.length&&s.status!=='approved')blocks.push(s.question+'\n'+s.missing.map(x=>'To confirm: '+x).join('\n'));}blocks.push('Sources\n'+a.sources.map(s=>s.name+(s.url?'\n'+s.url:'')).join('\n'));}
+ const readings=a.sections.map(s=>reviewNarrative(s.answer));
+ const blocks=[a.title+'\n'+a.organisation,...a.sections.map((s,i)=>s.question+'\n'+readings[i].paragraphs.join('\n'))];
+ if(includeReview){for(const [i,r] of readings.entries())if(r.pending.length)blocks.push('Wording awaiting confirmation — '+a.sections[i].question+'\n'+r.pending.map(x=>x.sentence).join('\n'));blocks.push('Review notes\n'+(a.form_status==='working_outline'?'Provisional outline: confirm the full funder application before submitting.':'Draft answers to sourced application questions. Review before submitting.')+'\n'+a.fit.summary);for(const s of a.sections){if(s.missing.length&&s.status!=='approved')blocks.push(s.question+'\n'+s.missing.map(x=>'To confirm: '+x).join('\n'));}blocks.push('Sources\n'+a.sources.map(s=>s.name+(s.url?'\n'+s.url:'')).join('\n'));}
  if(a.retrievalWarnings?.length)blocks.push('Application materials to check\n'+a.retrievalWarnings.join('\n'));
  return blocks.join('\n\n');
 }
@@ -41,13 +43,17 @@ export function applicationPanel(doc){
  return `<header class="draft-paper-head"><div><small>${appEsc(a.organisation)}</small><h2>Application narrative</h2></div></header>
  ${a.preparation==='source'?`<div class="draft-reading-note"><span>This starting draft uses your saved sources. Connect Beedy to tailor it to the funder’s questions.</span>${!a.sourceEdited?'<button class="textlink" data-action="generate-full-draft" data-id="'+appEsc(doc.id)+'">Generate full draft</button>':''}</div>`:a.form_status==='working_outline'?'<p class="draft-reading-note">Prepared from the available requirements. The full funder form is still unverified.</p>':''}
  <div class="draft-narrative">${a.sections.map(s=>{
-  const id=appEsc(s.id);
+  const id=appEsc(s.id),reading=reviewNarrative(s.answer);
+  if(a.preparation==='fresh'&&!s.answer.trim())return '';
   const citations=s.evidence.map((item,i)=>`<button type="button" class="source-marker" data-evidence-index="${i}" title="${appEsc(a.sources?.find(src=>src.id===item.source_id)?.name||'Source')}" aria-label="Read supporting source ${i+1}">${i+1}</button>`).join(' ');
   return `<article class="application-answer" id="application-${id}"><header><h3>${appEsc(s.question)} ${s.verifiedQuestion&&s.question_quote?`<button class="source-marker" aria-label="Read funder question" data-question-source="${appEsc(s.questionSourceId)}">§</button>`:''}</h3><button type="button" class="textlink" data-action="edit-passage" data-answer="${id}" aria-label="Edit ${appEsc(s.question)}">Edit</button></header>
-  <div class="draft-passage">${appEsc(s.answer||'No supported wording is available for this section yet.')} ${citations}</div>
+  <div class="draft-passage">${appEsc(reading.paragraphs.join('\n\n')||(reading.pending.length?'Wording awaits confirmation.':'No answer recorded.'))} ${citations}</div>
+  ${reading.pending.length?`<details class="draft-check"><summary>Wording awaiting confirmation</summary>${reading.pending.map(item=>'<p>'+appEsc(item.sentence)+'</p>').join('')}</details>`:''}
   ${s.missing.length&&s.status!=='approved'?`<details class="draft-check"><summary>Details to confirm (${s.missing.length})</summary><ul>${s.missing.map(m=>'<li>'+appEsc(m)+'</li>').join('')}</ul></details>`:''}
   ${s.answer.trim()?`<details class="draft-review-action"><summary>${s.status==='approved'?'Reviewed':'Review section'}</summary>${s.missing.length&&s.status!=='approved'?`<label><input type="checkbox" data-confirm-answer="${id}"> I have checked the outstanding details.</label>`:''}<button class="textlink" data-action="application-approve" data-id="${appEsc(doc.id)}" data-answer="${id}">${s.status==='approved'?'Reopen review':'Mark reviewed'}</button></details>`:''}</article>`;
- }).join('')}</div><details class="draft-fit-note"><summary>Fit and eligibility</summary><p>${appEsc(a.fit.summary)}</p><ul>${criteria}</ul></details>
+ }).join('')}</div>
+ ${a.preparation==='fresh'&&a.sections.some(s=>!s.answer.trim())?`<details class="draft-check"><summary>Add a section</summary>${a.sections.filter(s=>!s.answer.trim()).map(s=>`<button class="btn" data-action="edit-passage" data-answer="${appEsc(s.id)}">${appEsc(s.question)}</button>`).join('')}</details>`:''}
+ ${a.preparation!=='fresh'||criteria?`<details class="draft-fit-note"><summary>Fit and eligibility</summary><p>${appEsc(a.fit.summary)}</p><ul>${criteria}</ul></details>`:''}
  ${a.retrievalWarnings?.length?`<details class="draft-fit-note"><summary>Source notes</summary><ul>${a.retrievalWarnings.map(w=>'<li>'+appEsc(w)+'</li>').join('')}</ul></details>`:''}`;
 }
 export function updateApplicationAnswer(application,id,text){
