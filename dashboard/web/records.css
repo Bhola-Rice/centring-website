@@ -72,3 +72,40 @@ body #detail:has(.work-form,.case-paper,.report-sheet){border-radius:10px;max-he
 .draft-review-action,.draft-check,.draft-fit-note{font-size:13px;color:var(--muted);margin-top:12px}.draft-review-action summary,.draft-check summary,.draft-fit-note summary{cursor:pointer}
 .draft-review-action button,.draft-review-action label{display:block;margin-top:10px}.draft-fit-note{padding-block:12px}.draft-fit-note:last-child{margin-bottom:20px}.draft-fit-note form{margin-top:14px}
 #edit-draft-passage textarea{font:400 16px/1.6 var(--sans);width:100%}
+
+@media(min-width:781px){.case-register .register-row,.case-register .register-labels{grid-template-columns:minmax(0,2.5fr) minmax(90px,.9fr) minmax(76px,.65fr)}}
+.reader-section {padding:16px 0}
+.reader-section+.reader-section {border-top:1px solid var(--line)}
+.case-paper .reader-section h4 {font:600 17px/1.45 var(--sans);margin:0 0 8px}
+.case-paper .reader-section p {font-size:15px;line-height:1.75}
+.reader-section p+p {margin-top:.75em}
+.reader-empty,.reader-notes {color:var(--muted)}
+.reader-notes {font:400 13px/1.6 var(--sans);margin-top:10px}
+.reader-notes summary {cursor:pointer;width:fit-content;text-decoration:underline;text-underline-offset:3px}
+.reader-notes>div {margin:12px 0;padding-left:14px;border-left:2px solid var(--line)}
+.reader-notes blockquote {margin:6px 0;white-space:pre-line}
+.reader-notes cite {display:block;font-style:normal}
+.reader-notes ul {margin:4px 0;padding-left:18px}
+.case-paper>header {align-items:center;flex-wrap:wrap}
+.reader-section {scroll-margin-block-start:5rem}
+
+.case-paper:has(.section-picker){overflow:visible}
+.case-paper:has(.section-picker)>header{border-radius:8px 8px 0 0;padding-block:7px}
+.section-picker{position:relative;margin-left:auto;font:500 13px/1.4 var(--sans);color:var(--ink)}
+.section-picker summary{box-sizing:border-box;display:flex;align-items:center;gap:7px;width:max-content;min-height:32px;padding:5px 9px;border:1px solid transparent;border-radius:6px;cursor:pointer;list-style:none}
+.section-picker summary::-webkit-details-marker{display:none}
+.section-picker summary svg{width:15px;height:15px}
+.section-picker summary:hover,.section-picker[open] summary{background:var(--paper);border-color:var(--line)}
+.section-caret{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.section-picker[open] .section-caret{transform:translateY(1px) rotate(225deg)}
+.section-picker nav{position:absolute;z-index:5;right:0;top:calc(100% + 5px);width:min(320px,calc(100vw - 72px));max-height:min(45vh,350px);overflow:auto;padding:5px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 24px #1c2d1a20}
+.section-picker nav button{display:block;width:100%;height:auto;min-height:34px;text-align:left;padding:8px 10px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;white-space:normal}
+.section-picker nav button:hover,.section-picker nav button:focus-visible{background:var(--soft);outline-offset:-2px}
+@media(pointer:coarse){.section-picker summary,.section-picker nav button{min-height:44px}}
+
+.blank-application {max-width:48rem;margin:1.5rem auto;padding:clamp(1.5rem,4vw,3rem)}
+.blank-application h2 {margin:0 0 1.25rem}
+.blank-application details {margin-top:1.25rem}
+.blank-application summary {cursor:pointer;width:fit-content}
+.blank-application form {margin-top:1rem}
+.blank-application .previous-submission {display:inline-block;margin-top:1.25rem;font-size:.875rem}

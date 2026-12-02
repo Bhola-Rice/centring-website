@@ -145,3 +145,10 @@ body.beedy-floating #beedy-panel {
  body.beedy-floating #beedy-panel{right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100vw - 16px);height:min(calc(580px + var(--composer-growth,0px)),calc(100dvh - 20px - env(safe-area-inset-bottom)))}
 }
 @media(prefers-reduced-motion:reduce){body .beedy-launch{transition:none}}
+
+/* Filled directional mark shared by navigation and outbound links. */
+.direction-arrow {
+ display:inline-block;flex:none;width:.76em;height:.76em;vertical-align:-.025em;
+ background:currentColor;clip-path:polygon(17% 3%,96% 50%,17% 97%,2% 70%,36% 50%,2% 30%);
+}
+@media(forced-colors:active){.direction-arrow{background:LinkText;forced-color-adjust:none}}

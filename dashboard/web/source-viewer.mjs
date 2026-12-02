@@ -15,7 +15,7 @@ export async function mountSourceViewer(doc,options={}){
  if(ext==='pdf'){
   reader=await openPdf(doc.original);if(disposed){await reader.close();return;}
   const total=reader.pdf.numPages;let current=Math.min(positions.get(doc.id)||1,total),zoom=1,busy=false;
-  const toolbar=document.createElement('div');toolbar.className='pdf-controls';toolbar.innerHTML='<button type="button" aria-label="Previous page">←</button><label>Page <select aria-label="PDF page"></select></label><span>of '+total+'</span><button type="button" aria-label="Next page">→</button><label class="pdf-zoom">Zoom <select aria-label="PDF zoom"><option value="1">Fit width</option><option value="1.25">125%</option><option value="1.5">150%</option></select></label>';
+  const toolbar=document.createElement('div');toolbar.className='pdf-controls';toolbar.innerHTML='<button type="button" aria-label="Previous page">←</button><label>Page <select aria-label="PDF page"></select></label><span>of '+total+'</span><button type="button" aria-label="Next page"><i class=direction-arrow aria-hidden=true></i></button><label class="pdf-zoom">Zoom <select aria-label="PDF zoom"><option value="1">Fit width</option><option value="1.25">125%</option><option value="1.5">150%</option></select></label>';
   const [prev,next]=toolbar.querySelectorAll('button');const [select,zoomSelect]=toolbar.querySelectorAll('select');for(let n=1;n<=total;n++){const o=new Option(String(n),String(n));select.add(o);}
   const surface=document.createElement('div');surface.className='pdf-page-surface';host.append(toolbar,surface);
   async function draw(){if(busy||disposed)return;busy=true;prev.disabled=next.disabled=select.disabled=zoomSelect.disabled=true;status.textContent=`Opening page ${current} of ${total}…`;
