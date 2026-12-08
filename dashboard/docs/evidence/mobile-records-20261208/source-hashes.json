@@ -1,0 +1,7 @@
+{
+  "dashboard/web/brand.css": "5f53fdd1a6e569f21732438874e80671ba288d2d682c399da87c9eb2a2ec196e",
+  "dashboard/web/patterns/mobile-records.html": "64174e6128d106f72a891014b5b5c622c3bed28d185bfc9420c34581bbbcfb09",
+  "dashboard/web/patterns/mobile-records.css": "367ac345268caa0c5889c69dc95110a87e9204c2b9bbae72664e77f1a350f847",
+  "dashboard/web/patterns/mobile-records.mjs": "72f54d78a866fc0d768ea2c4afe872677eb5eeb92a5773d55103e3c02275eb71",
+  "dashboard/scripts/check-mobile-records.cjs": "451ad8110e772c0ea8ca7ee8ba45c9d2dde8ec40ea5c26c3ad804a0f80c7cb92"
+}

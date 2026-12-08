@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mobile records · Centring design reference</title>
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="mobile-records.css">
+  <script type="module" src="mobile-records.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to patterns</a>
+  <header class="reference-header">
+    <a class="wordmark" href="../index.html">Centring<span aria-hidden="true">.</span></a>
+    <span>Design reference</span>
+  </header>
+  <main id="main">
+    <div class="introduction">
+      <h1>Keep the record together.</h1>
+      <p>A person, a grant, an obligation. Its name, status and next action should fit in one reading path, even on a phone.</p>
+      <div class="reference-tools">
+        <nav aria-label="Pattern examples"><a href="#team">Team</a><a href="#months">Months</a><a href="#obligations">Obligations</a></nav>
+        <label>Text size <select id="text-size"><option value="standard">Standard</option><option value="large">Large</option><option value="larger">Larger</option></select></label>
+      </div>
+      <p class="reference-note">Fictional examples. Edits stay on this page and reset on reload. This reference does not change team access or send invitations.</p>
+    </div>
+
+    <section class="pattern-section" id="team" aria-labelledby="team-title">
+      <div class="section-heading"><h2 id="team-title">People, with their context.</h2><p>Keep identity and access state visible. Put each action beside the person it affects.</p></div>
+      <div class="record-container">
+        <details class="record-group" id="team-group" open>
+          <summary><span class="group-heading">Team members<span class="group-meta">3 people · 1 invitation pending</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+          <div class="group-content">
+            <table class="record-table people-table" role="table">
+              <caption class="sr-only">Team member identities, access states, roles and actions</caption>
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Person</th><th scope="col" role="columnheader">State</th><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Last active</th><th scope="col" role="columnheader">Invitation expires</th><th scope="col" role="columnheader">Action</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr class="record" role="row" data-record="person-aroha">
+                  <td class="record-primary" role="cell"><strong>Aroha Te Awa</strong><span class="secondary">aroha@example.org</span></td>
+                  <td class="record-state" role="cell"><span class="mobile-label" aria-hidden="true">State</span><span class="state-tag">Active</span></td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Role</span><span data-role-value>Grant coordinator</span></td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Last active</span>8 Dec 2026</td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Invitation expires</span>Not applicable</td>
+                  <td class="record-action" role="cell"><span class="mobile-label" aria-hidden="true">Action</span><button type="button" class="pattern-action" data-edit="aroha" aria-expanded="false" aria-controls="edit-aroha">Edit role<span class="sr-only"> for Aroha Te Awa</span></button><form id="edit-aroha" class="inline-editor" data-person="aroha" hidden><label>Role for Aroha<input name="role" value="Grant coordinator" maxlength="100" required></label><div class="editor-actions"><button class="pattern-action" type="submit">Save example</button><button class="pattern-action" type="button" data-cancel>Cancel</button></div></form></td>
+                </tr>
+                <tr class="record" role="row" data-record="person-sam">
+                  <td class="record-primary" role="cell"><strong>Sam Rivera</strong><span class="secondary">sam.rivera@example.org</span></td>
+                  <td class="record-state" role="cell"><span class="mobile-label" aria-hidden="true">State</span><span class="state-tag">Active</span></td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Role</span>Administrator</td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Last active</span>7 Dec 2026</td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Invitation expires</span>Not applicable</td>
+                  <td class="record-action" role="cell"><span class="mobile-label" aria-hidden="true">Action</span><span class="secondary">Current administrator</span></td>
+                </tr>
+                <tr class="record" role="row" data-record="person-lee">
+                  <td class="record-primary" role="cell"><strong>Lee Chen</strong><span class="secondary">lee.chen+community-programmes@example.org</span></td>
+                  <td class="record-state" role="cell"><span class="mobile-label" aria-hidden="true">State</span><span class="state-tag">Invitation pending</span></td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Role</span>Programme reviewer</td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Last active</span>Not yet joined</td>
+                  <td role="cell"><span class="mobile-label" aria-hidden="true">Invitation expires</span>15 Dec 2026</td>
+                  <td class="record-action" role="cell"><span class="mobile-label" aria-hidden="true">Action</span><details class="record-more"><summary>Invitation details</summary><p>Invited 8 Dec 2026. Delivery and resend actions belong to the real invitation service.</p></details></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="pattern-section" id="months" aria-labelledby="months-title">
+      <div class="section-heading"><h2 id="months-title">A month opens into records.</h2><p>The group tells you what is inside. Each grant keeps all six fields, with its name and state first.</p></div>
+      <div class="record-container">
+        <details class="record-group" id="december-group" open>
+          <summary><span class="group-heading">December 2026<span class="group-meta">2 deadlines · 2 published</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+          <div class="group-content">
+            <table class="record-table deadline-table" role="table">
+              <caption class="sr-only">December 2026 grant deadlines</caption>
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Opportunity</th><th scope="col" role="columnheader">State</th><th scope="col" role="columnheader">Due</th><th scope="col" role="columnheader">Available</th><th scope="col" role="columnheader">Match requirement</th><th scope="col" role="columnheader">Funding area</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr class="record" role="row" data-record="grant-garden"><td class="record-primary" role="cell"><strong>Community Garden Fund</strong><span class="secondary">Example Community Foundation</span></td><td class="record-state" role="cell"><span class="mobile-label" aria-hidden="true">State</span><span class="state-tag">Drafting</span></td><td role="cell"><span class="mobile-label" aria-hidden="true">Due</span><time datetime="2026-12-15">15 Dec 2026</time></td><td role="cell"><span class="mobile-label" aria-hidden="true">Available</span>Up to $20,000</td><td role="cell"><span class="mobile-label" aria-hidden="true">Match requirement</span>Not published</td><td role="cell"><span class="mobile-label" aria-hidden="true">Funding area</span>Food security and community growing</td></tr>
+                <tr class="record" role="row" data-record="grant-young"><td class="record-primary" role="cell"><strong>Young People’s Outdoor Learning &amp; Whānau Wellbeing</strong><span class="secondary">Example Learning Trust</span></td><td class="record-state" role="cell"><span class="mobile-label" aria-hidden="true">State</span><span class="state-tag">Not started</span></td><td role="cell"><span class="mobile-label" aria-hidden="true">Due</span><time datetime="2026-12-22">22 Dec 2026</time></td><td role="cell"><span class="mobile-label" aria-hidden="true">Available</span>$10,000–$25,000</td><td role="cell"><span class="mobile-label" aria-hidden="true">Match requirement</span>25% cash or in-kind</td><td role="cell"><span class="mobile-label" aria-hidden="true">Funding area</span>Youth learning</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="record-group" id="january-group"><summary><span class="group-heading">January 2027<span class="group-meta">No published deadlines</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><div class="empty-group"><p>No published deadlines for January.</p><p class="secondary">Dates that have not been published belong in their own group.</p></div></details>
+      </div>
+    </section>
+
+    <section class="pattern-section" id="obligations" aria-labelledby="obligations-title">
+      <div class="section-heading"><h2 id="obligations-title">The obligation and the next step.</h2><p>Use the same record structure for wide tables without a group. An open editor stays attached to its obligation when the layout changes.</p></div>
+      <div class="record-container">
+        <table class="record-table obligation-table" role="table">
+          <caption class="sr-only">Example award obligations</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Obligation</th><th scope="col" role="columnheader">State</th><th scope="col" role="columnheader">Kind</th><th scope="col" role="columnheader">Due</th><th scope="col" role="columnheader">Agreement clause</th><th scope="col" role="columnheader">Action</th></tr></thead>
+          <tbody role="rowgroup"><tr class="record" role="row" data-record="obligation-report"><td class="record-primary" role="cell"><strong>Share the community garden outcomes</strong><span class="secondary">Community Garden Fund · Example award</span></td><td class="record-state" role="cell"><span class="mobile-label" aria-hidden="true">State</span><span class="state-tag">Due</span></td><td role="cell"><span class="mobile-label" aria-hidden="true">Kind</span>Progress report</td><td role="cell"><span class="mobile-label" aria-hidden="true">Due</span><time datetime="2027-03-31">31 Mar 2027</time></td><td role="cell"><span class="mobile-label" aria-hidden="true">Agreement clause</span><details class="record-more"><summary>Clause 4.2</summary><p>Provide a progress report describing activities, participation and expenditure for the reporting period.</p></details></td><td class="record-action" role="cell"><span class="mobile-label" aria-hidden="true">Action</span><button class="pattern-action" type="button" data-edit="obligation" aria-expanded="false" aria-controls="edit-obligation">Edit obligation</button><form id="edit-obligation" class="inline-editor" hidden><label>Report note<textarea name="note" rows="3">Confirm participation with the programme team.</textarea></label><div class="editor-actions"><button class="pattern-action" type="submit">Save example</button><button class="pattern-action" type="button" data-cancel>Cancel</button></div></form></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="handoff-notes" aria-labelledby="handoff-title"><h2 id="handoff-title">One pattern, across the workspace.</h2><p>Use a table when columns can be compared comfortably. Stack each complete record when they cannot. Keep charts and timelines scrollable when their spatial relationships carry meaning.</p><details><summary>Loading, empty and unavailable groups</summary><ul><li>Loading: keep the header and a written loading message; do not show a false zero count.</li><li>Empty: show a confirmed zero and a short explanation, as in January above.</li><li>Failed: keep already loaded records, say what could not refresh, and offer Retry inside the group.</li><li>Editing: keep a failed save’s values and error beside its editor. Closing a group must not silently discard a draft.</li><li>Permissions: preserve the real service’s rules. A responsive layout must not introduce, hide or grant access.</li></ul></details></section>
+    <p id="example-status" class="example-status" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="reference-footer">Centring · Phone records and disclosure groups · 8 December 2026</footer>
+</body>
+</html>

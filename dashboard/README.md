@@ -21,6 +21,8 @@ Copy `.env.example` to `.env.local` and supply your own development credentials 
 
 ## Code map
 
+For phone layouts of wide tables and expandable lists, see the [mobile records design handoff](docs/MOBILE-RECORDS.md) and open `/patterns/mobile-records.html` on a local build. The interactive reference covers Team, Calendar Months and Awards obligations using fictional, page-local examples.
+
 - `web/`: browser UI, document rendering/editing, chat, voice controls, cloud sync and assets.
 - `worker/`: authenticated API handlers, AI tools, grants retrieval, voice, document and workspace storage.
 - `db/` and `drizzle/`: database schema and migrations.
