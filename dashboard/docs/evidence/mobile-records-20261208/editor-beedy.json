@@ -1,0 +1,71 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "chatOpen": true,
+      "editor": {
+        "width": 670,
+        "height": 162.5625,
+        "left": 385,
+        "right": 1055,
+        "value": "Kōkua 🌺 — community project draft. More room."
+      },
+      "panel": {
+        "x": 974,
+        "y": 370,
+        "width": 450,
+        "height": 620,
+        "top": 370,
+        "right": 1424,
+        "bottom": 990,
+        "left": 974
+      },
+      "patternCSS": false
+    },
+    {
+      "width": 768,
+      "chatOpen": true,
+      "editor": {
+        "width": 664.5625,
+        "height": 162.5625,
+        "left": 51.71875,
+        "right": 716.28125,
+        "value": "Kōkua 🌺 — community project draft. More room. More room."
+      },
+      "panel": {
+        "x": 302,
+        "y": 364,
+        "width": 450,
+        "height": 620,
+        "top": 364,
+        "right": 752,
+        "bottom": 984,
+        "left": 302
+      },
+      "patternCSS": false
+    },
+    {
+      "width": 390,
+      "chatOpen": true,
+      "editor": {
+        "width": 308,
+        "height": 162.5625,
+        "left": 41,
+        "right": 349,
+        "value": "Kōkua 🌺 — community project draft. More room. More room. More room."
+      },
+      "panel": {
+        "x": 8,
+        "y": 412,
+        "width": 374,
+        "height": 580,
+        "top": 412,
+        "right": 382,
+        "bottom": 992,
+        "left": 8
+      },
+      "patternCSS": false
+    }
+  ],
+  "scope": "Synthetic local uploaded questionnaire and manual unsaved draft; Beedy open, no model request"
+}
